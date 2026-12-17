@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://github.com/ChihuahuaChain/chihuahua/releases/latest"><img src="https://img.shields.io/github/v/release/ChihuahuaChain/chihuahua?color=f5c518&label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/chain-chihuahua--1-f5c518" alt="chihuahua-1">
-  <img src="https://img.shields.io/badge/go-1.26.10-555" alt="Go 1.26.10">
+  <img src="https://img.shields.io/badge/go-1.26.12-555" alt="Go 1.26.12">
 </p>
 
 Chihuahua is a proof-of-stake blockchain built with the [Cosmos SDK](https://github.com/cosmos/cosmos-sdk), live since 2021. `chihuahuad` is its node. On top of the usual Cosmos modules (staking, governance, IBC) the chain has:
@@ -35,7 +35,7 @@ Chihuahua is a proof-of-stake blockchain built with the [Cosmos SDK](https://git
 | Chain ID | `chihuahua-1` |
 | Token | HUAHUA, base denom `uhuahua` (1 HUAHUA = 1,000,000 uhuahua) |
 | Address prefix | `chihuahua` |
-| Minimum gas price | `100uhuahua` (wallets default to `1250uhuahua`) |
+| Minimum gas price | `500uhuahua` (wallets default to `1250uhuahua`) |
 | RPC | https://rpc.chihuahua.wtf |
 | REST | https://api.chihuahua.wtf |
 | Explorer | https://explorer.chihuahua.wtf |
@@ -70,10 +70,10 @@ The rest of this section is the manual way.
 
 ### 1. Get `chihuahuad`
 
-**Release binary.** Every [release](https://github.com/ChihuahuaChain/chihuahua/releases) has static Linux binaries for amd64 and arm64, with their sha256 in `chihuahuad_sha256.txt`. Use the binary of the upgrade the chain is currently on (see [Chain upgrades](#chain-upgrades)): v10.0.1 until height 26,239,240, v10.1.0 from there on. Under cosmovisor the switch happens by itself.
+**Release binary.** Every [release](https://github.com/ChihuahuaChain/chihuahua/releases) has static Linux binaries for amd64 and arm64, with their sha256 in `chihuahuad_sha256.txt`. Use the binary of the upgrade the chain is currently on (see [Chain upgrades](#chain-upgrades)): v10.1.1 from height 26,239,240 on. It replaces v10.1.0.
 
 ```sh
-VERSION=v10.0.1   # v10.1.0 from height 26,239,240
+VERSION=v10.1.1
 ARCH=amd64   # or arm64
 curl -fLO https://github.com/ChihuahuaChain/chihuahua/releases/download/$VERSION/chihuahuad_linux_$ARCH
 curl -fsSL https://github.com/ChihuahuaChain/chihuahua/releases/download/$VERSION/chihuahuad_sha256.txt | grep "chihuahuad_linux_$ARCH" | sha256sum -c
@@ -81,14 +81,14 @@ install -m 755 chihuahuad_linux_$ARCH ~/go/bin/chihuahuad   # or any directory i
 chihuahuad version
 ```
 
-**From source.** You need the Go version the release is built with (Go 1.26.5 for v10.0.1, Go 1.26.10 for v10.1.0) and a C toolchain (`make`, `gcc`):
+**From source.** You need the Go version the release is built with (Go 1.26.12 for v10.1.1) and a C toolchain (`make`, `gcc`):
 
 ```sh
 git clone https://github.com/ChihuahuaChain/chihuahua.git
 cd chihuahua
-git checkout v10.0.1
+git checkout v10.1.1
 make install
-chihuahuad version   # v10.0.1
+chihuahuad version   # v10.1.1
 ```
 
 Build with the exact Go version: a different one can produce a different app hash.
@@ -98,7 +98,7 @@ Build with the exact Go version: a different one can produce a different app has
 ```sh
 chihuahuad init <your-node-name> --chain-id chihuahua-1
 curl -fsSL https://raw.githubusercontent.com/ChihuahuaChain/chihuahua/main/mainnet/genesis.json -o ~/.chihuahuad/config/genesis.json
-sed -i 's/^minimum-gas-prices *=.*/minimum-gas-prices = "100uhuahua"/' ~/.chihuahuad/config/app.toml
+sed -i 's/^minimum-gas-prices *=.*/minimum-gas-prices = "500uhuahua"/' ~/.chihuahuad/config/app.toml
 ```
 
 Add a few live peers to `persistent_peers` in `~/.chihuahuad/config/config.toml`. Peers change over time: ask in [Discord](https://discord.gg/chihuahuachain-878201449421619211), or let the Node Manager find them.
@@ -205,7 +205,8 @@ Upgrades are voted on chain. Each software upgrade proposal names the upgrade, i
 
 | Upgrade | Binary | Height | Date (UTC) |
 |---|---|---|---|
-| [v10.1.0](mainnet/UPGRADES/v10.1.0) | v10.1.0 | 26,239,240 | 2026-11-17 ~14:00 (scheduled, [proposal 108](https://explorer.chihuahua.wtf/proposal/108)) |
+| [v10.1.1](mainnet/UPGRADES/v10.1.1) | v10.1.1 | no upgrade height: required release, replaces v10.1.0 | 2026-12-17 |
+| [v10.1.0](mainnet/UPGRADES/v10.1.0) | v10.1.0 | 26,239,240 | 2026-11-17 ~14:42 ([proposal 108](https://explorer.chihuahua.wtf/proposal/108)) |
 | [v10.0.1](mainnet/UPGRADES/v10.0.1) | v10.0.1 | 25,742,780 | 2026-10-14 ~12:00 |
 | [v10.0.0](mainnet/UPGRADES/v10.0.0) | v10.0.0 | 25,586,332 | 2026-10-03 ~14:07 |
 | — | v9.0.7 | no upgrade height: patch release (Cosmos SDK v0.50.15, CometBFT v0.38.23) | 2026-05-13 |

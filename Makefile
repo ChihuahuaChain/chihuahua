@@ -76,12 +76,16 @@ ifeq (,$(findstring nostrip,$(chihuahua_BUILD_OPTIONS)))
   ldflags += -w -s
 endif
 ifeq ($(LINK_STATICALLY),true)
-        ldflags += -linkmode=external -extldflags "-Wl,-z,muldefs -static"
+        ldflags += -linkmode=external -extldflags "-Wl,-z,muldefs -static-pie -Wl,-z,relro,-z,now"
 endif
 ldflags += $(LDFLAGS)
 ldflags := $(strip $(ldflags))
 
 BUILD_FLAGS := -tags "$(build_tags)" -ldflags '$(ldflags)'
+ifeq ($(LINK_STATICALLY),true)
+  # position independent: the load address changes at every start
+  BUILD_FLAGS += -buildmode=pie
+endif
 # check for nostrip option
 ifeq (,$(findstring nostrip,$(chihuahua_BUILD_OPTIONS)))
   BUILD_FLAGS += -trimpath

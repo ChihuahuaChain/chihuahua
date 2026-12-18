@@ -73,7 +73,7 @@ The rest of this section is the manual way.
 **Release binary.** Every [release](https://github.com/ChihuahuaChain/chihuahua/releases) has static Linux binaries for amd64 and arm64, with their sha256 in `chihuahuad_sha256.txt`. Use the binary of the upgrade the chain is currently on (see [Chain upgrades](#chain-upgrades)): v10.1.1 from height 26,239,240 on. It replaces v10.1.0.
 
 ```sh
-VERSION=v10.1.1
+VERSION=v10.1.2
 ARCH=amd64   # or arm64
 curl -fLO https://github.com/ChihuahuaChain/chihuahua/releases/download/$VERSION/chihuahuad_linux_$ARCH
 curl -fsSL https://github.com/ChihuahuaChain/chihuahua/releases/download/$VERSION/chihuahuad_sha256.txt | grep "chihuahuad_linux_$ARCH" | sha256sum -c
@@ -81,14 +81,14 @@ install -m 755 chihuahuad_linux_$ARCH ~/go/bin/chihuahuad   # or any directory i
 chihuahuad version
 ```
 
-**From source.** You need the Go version the release is built with (Go 1.26.12 for v10.1.1) and a C toolchain (`make`, `gcc`):
+**From source.** You need the Go version the release is built with (Go 1.26.12 for v10.1.2) and a C toolchain (`make`, `gcc`):
 
 ```sh
 git clone https://github.com/ChihuahuaChain/chihuahua.git
 cd chihuahua
-git checkout v10.1.1
+git checkout v10.1.2
 make install
-chihuahuad version   # v10.1.1
+chihuahuad version   # v10.1.2
 ```
 
 Build with the exact Go version: a different one can produce a different app hash.
@@ -205,6 +205,7 @@ Upgrades are voted on chain. Each software upgrade proposal names the upgrade, i
 
 | Upgrade | Binary | Height | Date (UTC) |
 |---|---|---|---|
+| [v10.1.2](mainnet/UPGRADES/v10.1.2) | v10.1.2 | no upgrade height: recommended release, compatible with v10.1.1 | rolling |
 | [v10.1.1](mainnet/UPGRADES/v10.1.1) | v10.1.1 | no upgrade height: required release, replaces v10.1.0 | 2026-12-17 |
 | [v10.1.0](mainnet/UPGRADES/v10.1.0) | v10.1.0 | 26,239,240 | 2026-11-17 ~14:42 ([proposal 108](https://explorer.chihuahua.wtf/proposal/108)) |
 | [v10.0.1](mainnet/UPGRADES/v10.0.1) | v10.0.1 | 25,742,780 | 2026-10-14 ~12:00 |

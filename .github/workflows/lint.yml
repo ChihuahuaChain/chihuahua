@@ -1,8 +1,8 @@
 name: golangci-lint
 on:
+  # no run on tags: a tag points to a commit already checked on main, and
+  # only-new-issues has no base to compare a tag push with
   push:
-    tags:
-      - v*
     branches:
       - main
   pull_request:

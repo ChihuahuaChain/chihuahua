@@ -48,7 +48,8 @@ jobs:
       - name: Check the binary
         run: |
           bin=chihuahuad_$(echo "${{ matrix.platform }}" | tr / _)
-          file "$bin" | grep -q "statically linked"
+          # static-pie since v10.1.2, "statically linked" for older tags
+          file "$bin" | grep -Eq "static-pie linked|statically linked"
           version=$(./"$bin" version)
           echo "$bin reports $version"
           test "$version" = "$TAG"

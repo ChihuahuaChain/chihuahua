@@ -257,16 +257,14 @@ func (s *IntegrationTestSuite) TestNewDepositWithinBatchCmd() {
 	denomX, denomY := liquiditytypes.AlphabeticalDenomPair("node0token", s.network.Config.BondDenom)
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(sdk.NewCoin(denomX, math.NewInt(100_000_000)), sdk.NewCoin(denomY, math.NewInt(100_000_000))).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	testCases := []struct {
 		name         string
@@ -345,16 +343,14 @@ func (s *IntegrationTestSuite) TestNewWithdrawWithinBatchCmd() {
 	denomX, denomY := liquiditytypes.AlphabeticalDenomPair("node0token", s.network.Config.BondDenom)
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(sdk.NewCoin(denomX, math.NewInt(100_000_000)), sdk.NewCoin(denomY, math.NewInt(100_000_000))).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	testCases := []struct {
 		name         string
@@ -434,16 +430,14 @@ func (s *IntegrationTestSuite) TestNewSwapWithinBatchCmd() {
 	denomX, denomY := liquiditytypes.AlphabeticalDenomPair("node0token", s.network.Config.BondDenom)
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(sdk.NewCoin(denomX, math.NewInt(100_000_000)), sdk.NewCoin(denomY, math.NewInt(100_000_000))).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	testCases := []struct {
 		name         string
@@ -608,16 +602,14 @@ func (s *IntegrationTestSuite) TestGetCmdQueryLiquidityPool() {
 	denomX, denomY := liquiditytypes.AlphabeticalDenomPair("node0token", s.network.Config.BondDenom)
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(sdk.NewCoin(denomX, math.NewInt(100_000_000)), sdk.NewCoin(denomY, math.NewInt(100_000_000))).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	testCases := []struct {
 		name      string
@@ -710,6 +702,7 @@ func (s *IntegrationTestSuite) TestGetCmdQueryLiquidityPool() {
 			if tc.expectErr {
 				s.Require().Error(err)
 			} else {
+				s.Require().NoError(err, out.String())
 				var resp liquiditytypes.QueryLiquidityPoolResponse
 				err = clientCtx.Codec.UnmarshalJSON(out.Bytes(), &resp)
 				s.Require().NoError(err)
@@ -729,16 +722,14 @@ func (s *IntegrationTestSuite) TestGetCmdQueryLiquidityPools() {
 	denomX, denomY := liquiditytypes.AlphabeticalDenomPair("node0token", s.network.Config.BondDenom)
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(sdk.NewCoin(denomX, math.NewInt(100_000_000)), sdk.NewCoin(denomY, math.NewInt(100_000_000))).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	testCases := []struct {
 		name      string
@@ -766,6 +757,7 @@ func (s *IntegrationTestSuite) TestGetCmdQueryLiquidityPools() {
 			if tc.expectErr {
 				s.Require().Error(err)
 			} else {
+				s.Require().NoError(err, out.String())
 				var resps liquiditytypes.QueryLiquidityPoolsResponse
 				err = clientCtx.Codec.UnmarshalJSON(out.Bytes(), &resps)
 				s.Require().NoError(err)
@@ -840,6 +832,7 @@ func (s *IntegrationTestSuite) TestGetCmdQueryLiquidityPoolBatch() {
 			if tc.expectErr {
 				s.Require().Error(err)
 			} else {
+				s.Require().NoError(err, out.String())
 				var resp liquiditytypes.QueryLiquidityPoolBatchResponse
 				err = val.ClientCtx.Codec.UnmarshalJSON(out.Bytes(), &resp)
 				s.Require().NoError(err)
@@ -858,16 +851,14 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchDepositMsg() {
 	denomX, denomY := liquiditytypes.AlphabeticalDenomPair("node0token", s.network.Config.BondDenom)
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(sdk.NewCoin(denomX, math.NewInt(100_000_000)), sdk.NewCoin(denomY, math.NewInt(100_000_000))).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	// create new deposit
 	batchOut, err := liquiditytestutil.MsgDepositWithinBatchExec(
@@ -925,6 +916,7 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchDepositMsg() {
 			if tc.expectErr {
 				s.Require().Error(err)
 			} else {
+				s.Require().NoError(err, out.String())
 				var resp liquiditytypes.QueryPoolBatchDepositMsgResponse
 				err = val.ClientCtx.Codec.UnmarshalJSON(out.Bytes(), &resp)
 				s.Require().NoError(err)
@@ -945,16 +937,14 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchDepositMsgs() {
 	denomX, denomY := liquiditytypes.AlphabeticalDenomPair("node0token", s.network.Config.BondDenom)
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(sdk.NewCoin(denomX, math.NewInt(100_000_000)), sdk.NewCoin(denomY, math.NewInt(100_000_000))).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	// create new deposit
 	batchOut, err := liquiditytestutil.MsgDepositWithinBatchExec(
@@ -1010,6 +1000,7 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchDepositMsgs() {
 			if tc.expectErr {
 				s.Require().Error(err)
 			} else {
+				s.Require().NoError(err, out.String())
 				var resps liquiditytypes.QueryPoolBatchDepositMsgsResponse
 				err = val.ClientCtx.Codec.UnmarshalJSON(out.Bytes(), &resps)
 				s.Require().NoError(err)
@@ -1032,16 +1023,14 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchWithdrawMsg() {
 	denomX, denomY := liquiditytypes.AlphabeticalDenomPair("node0token", s.network.Config.BondDenom)
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(sdk.NewCoin(denomX, math.NewInt(100_000_000)), sdk.NewCoin(denomY, math.NewInt(100_000_000))).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	// withdraw pool coin from the pool
 	poolCoinDenom := "poolC33A77E752C183913636A37FE1388ACA22FE7BED792BEB2E72EF2DA857703D8D"
@@ -1100,6 +1089,7 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchWithdrawMsg() {
 			if tc.expectErr {
 				s.Require().Error(err)
 			} else {
+				s.Require().NoError(err, out.String())
 				var resp liquiditytypes.QueryPoolBatchWithdrawMsgResponse
 				err = val.ClientCtx.Codec.UnmarshalJSON(out.Bytes(), &resp)
 				s.Require().NoError(err)
@@ -1121,16 +1111,14 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchWithdrawMsgs() {
 	denomX, denomY := liquiditytypes.AlphabeticalDenomPair("node0token", s.network.Config.BondDenom)
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(sdk.NewCoin(denomX, math.NewInt(100_000_000)), sdk.NewCoin(denomY, math.NewInt(100_000_000))).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	// withdraw pool coin from the pool
 	batchOut, err := liquiditytestutil.MsgWithdrawWithinBatchExec(
@@ -1185,6 +1173,7 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchWithdrawMsgs() {
 			if tc.expectErr {
 				s.Require().Error(err)
 			} else {
+				s.Require().NoError(err, out.String())
 				var resps liquiditytypes.QueryPoolBatchWithdrawMsgsResponse
 				err = val.ClientCtx.Codec.UnmarshalJSON(out.Bytes(), &resps)
 				s.Require().NoError(err)
@@ -1210,16 +1199,14 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchSwapMsg() {
 	Y := sdk.NewCoin(denomY, math.NewInt(5_000_000_000))
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(X, Y).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	// swap coins from the pool
 	offerCoin := sdk.NewCoin(denomY, math.NewInt(50_000_000))
@@ -1282,6 +1269,7 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchSwapMsg() {
 			if tc.expectErr {
 				s.Require().Error(err)
 			} else {
+				s.Require().NoError(err, out.String())
 				var resp liquiditytypes.QueryPoolBatchSwapMsgResponse
 				err = val.ClientCtx.Codec.UnmarshalJSON(out.Bytes(), &resp)
 				s.Require().NoError(err)
@@ -1385,16 +1373,14 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchSwapMsgs() {
 	Y := sdk.NewCoin(denomY, math.NewInt(5_000_000_000))
 
 	// liquidity pool should be created prior to test this integration test
-	_, err := liquiditytestutil.MsgCreatePoolExec(
+	poolOut, err := liquiditytestutil.MsgCreatePoolExec(
 		val.ClientCtx,
 		val.Address.String(),
 		fmt.Sprintf("%d", liquiditytypes.DefaultPoolTypeID),
 		sdk.NewCoins(X, Y).String(),
 	)
 	s.Require().NoError(err)
-
-	err = s.network.WaitForNextBlock()
-	s.Require().NoError(err)
+	s.Require().Zero(s.txResult(val.ClientCtx, poolOut.Bytes()).Code)
 
 	// swap coins from the pool
 	offerCoin := sdk.NewCoin(denomY, math.NewInt(50_000_000))
@@ -1454,6 +1440,7 @@ func (s *IntegrationTestSuite) TestGetCmdQueryPoolBatchSwapMsgs() {
 			if tc.expectErr {
 				s.Require().Error(err)
 			} else {
+				s.Require().NoError(err, out.String())
 				var resps liquiditytypes.QueryPoolBatchSwapMsgsResponse
 				err = val.ClientCtx.Codec.UnmarshalJSON(out.Bytes(), &resps)
 				s.Require().NoError(err)

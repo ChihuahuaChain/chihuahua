@@ -22,7 +22,7 @@
 
 Chihuahua is a proof-of-stake blockchain built with the [Cosmos SDK](https://github.com/cosmos/cosmos-sdk), live since 2021. `chihuahuad` is its node. On top of the usual Cosmos modules (staking, governance, IBC) the chain has:
 
-- **permissionless CosmWasm**: anyone can upload and run smart contracts;
+- **CosmWasm** smart contracts: anyone can use them. Since [proposal 109](https://explorer.chihuahua.wtf/proposal/109), uploading new code needs an approved address or a governance proposal;
 - **fee burn** (`x/feeburn`): a share of every transaction fee is burned;
 - **token factory** (`x/tokenfactory`): anyone can create a native token;
 - **stakedrops**: airdrops paid block by block to HUAHUA stakers;
